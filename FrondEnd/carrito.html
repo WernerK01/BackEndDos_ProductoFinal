@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Carrito</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 15px 30px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        h2 {
+            margin-bottom: 20px;
+        }
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .cart-table th, .cart-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .cart-table th {
+            background-color: #333;
+            color: white;
+        }
+        .cart-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        .quantity-input {
+            width: 60px;
+            padding: 5px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .delete-btn {
+            background-color: #f44336;
+        }
+        .delete-btn:hover {
+            background-color: #da190b;
+        }
+        .cart-summary {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin-left: auto;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .summary-row.total {
+            font-weight: bold;
+            font-size: 18px;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 50px;
+            background: white;
+            border-radius: 8px;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .button-group button {
+            flex: 1;
+        }
+        .back-btn {
+            background-color: #2196F3;
+        }
+        .back-btn:hover {
+            background-color: #0b7dda;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Mi Carrito</h1>
+    </header>
+
+    <div class="container">
+        <div id="cart-content"></div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8080/api';
+
+        window.addEventListener('load', cargarCarrito);
+
+        async function cargarCarrito() {
+            const token = localStorage.getItem('token');
+            
+            try {
+                const response = await fetch(`${API_URL}/cart/user`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+                const cart = data.payload;
+                const container = document.getElementById('cart-content');
+
+                if (!cart.products || cart.products.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-cart">
+                            <h2>Tu carrito está vacío</h2>
+                            <button onclick="window.location.href='index.html'" class="back-btn">Volver a Productos</button>
+                        </div>
+                    `;
+                    return;
+                }
+
+                let html = `
+                    <table class="cart-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Precio</th>
+                                <th>Cantidad</th>
+                                <th>Subtotal</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                let total = 0;
+
+                cart.products.forEach(item => {
+                    const subtotal = item.product.price * item.quantity;
+                    total += subtotal;
+
+                    html += `
+                        <tr>
+                            <td>${item.product.title}</td>
+                            <td>$${item.product.price}</td>
+                            <td>
+                                <input type="number" class="quantity-input" value="${item.quantity}" 
+                                    onchange="actualizarCantidad('${item.product._id}', this.value)">
+                            </td>
+                            <td>$${subtotal.toFixed(2)}</td>
+                            <td>
+                                <button class="delete-btn" onclick="eliminarDelCarrito('${item.product._id}')">Eliminar</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                html += `
+                        </tbody>
+                    </table>
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span>$${total.toFixed(2)}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Impuestos:</span>
+                            <span>$${(total * 0.1).toFixed(2)}</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span>$${(total * 1.1).toFixed(2)}</span>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button class="back-btn" onclick="window.location.href='index.html'">Seguir Comprando</button>
+                        <button onclick="finalizarCompra()">Comprar Ahora</button>
+                        <button class="delete-btn" onclick="vaciarCarrito()">Vaciar Carrito</button>
+                    </div>
+                `;
+
+                container.innerHTML = html;
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function actualizarCantidad(productId, cantidad) {
+            const token = localStorage.getItem('token');
+            
+            try {
+                await fetch(`${API_URL}/cart/product/${productId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ quantity: cantidad })
+                });
+
+                cargarCarrito();
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function eliminarDelCarrito(productId) {
+            const token = localStorage.getItem('token');
+            
+            try {
+                await fetch(`${API_URL}/cart/product/${productId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                cargarCarrito();
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function vaciarCarrito() {
+            if (!confirm('¿Estás seguro de que quieres vaciar el carrito?')) return;
+
+            const token = localStorage.getItem('token');
+            
+            try {
+                await fetch(`${API_URL}/cart`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                cargarCarrito();
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function finalizarCompra() {
+            alert('Función de compra a implementar');
+        }
+    </script>
+</body>
+</html>

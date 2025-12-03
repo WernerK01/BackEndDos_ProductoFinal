@@ -1,0 +1,616 @@
+{
+	"info": {
+		"_postman_id": "004e895f-6b6c-4c80-ad3d-dae322554de9",
+		"name": "BackEnd_Two_SecondPart",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49308652",
+		"_collection_link": "https://wernerk01-157983.postman.co/workspace/Werner-Koll's-Workspace~ac8569b1-2e41-4231-8c25-145b381eda4a/collection/49308652-004e895f-6b6c-4c80-ad3d-dae322554de9?action=share&source=collection_link&creator=49308652"
+	},
+	"item": [
+		{
+			"name": "User",
+			"item": [
+				{
+					"name": "With_Permissions",
+					"item": [
+						{
+							"name": "support_delete",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmU1NDcxYzVjMjgxZTNlY2IxNzAyYyIsImVtYWlsIjoid2VybmVya29sbDAxQGdtYWlsLmNvbSIsInJvbGUiOiJzdXBwb3J0IiwiaWF0IjoxNzY0NzA2NzIwLCJleHAiOjE3NjQ3OTMxMjB9.QR73XqVtD7PzboYt4GNM5NA6Qo4QT3YGSc9t5jTb7vk",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/user/692f4709e682fd46c1463835",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"user",
+										"692f4709e682fd46c1463835"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "admin_update",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmY0NzA5ZTY4MmZkNDZjMTQ2MzgzNSIsImVtYWlsIjoid2VybmVya29sbDA1QGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2NDcxNjc1NywiZXhwIjoxNzY0ODAzMTU3fQ.Kfma4g3XICudfy3573VJ8-XMKJz1byuqNmVGhR9VN4k",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"role\":\"user\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "http://localhost:8080/api/user/692e5471c5c281e3ecb1702c/role",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"user",
+										"692e5471c5c281e3ecb1702c",
+										"role"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "manager_get",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmU1NDcxYzVjMjgxZTNlY2IxNzAyYyIsImVtYWlsIjoid2VybmVya29sbDAxQGdtYWlsLmNvbSIsInJvbGUiOiJzdXBwb3J0IiwiaWF0IjoxNzY0NzA2NzIwLCJleHAiOjE3NjQ3OTMxMjB9.QR73XqVtD7PzboYt4GNM5NA6Qo4QT3YGSc9t5jTb7vk",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "http://localhost:8080/api/user",
+									"protocol": "http",
+									"host": [
+										"localhost"
+									],
+									"port": "8080",
+									"path": [
+										"api",
+										"user"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"first_name\": \"Werner\",\r\n    \"last_name\": \"Support\",\r\n    \"email\":\"wernerkoll02@gmail.com\",\r\n    \"password\": \"support\",\r\n    \"role\": \"support\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/user/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"user",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmU1NDcxYzVjMjgxZTNlY2IxNzAyYyIsImVtYWlsIjoid2VybmVya29sbDAxQGdtYWlsLmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzY0NzAzNTA2LCJleHAiOjE3NjQ3ODk5MDZ9.gmKBX8fthp1cknAN2Ejee2QskocR9X38_R7Nq5WtbKI",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/user/profile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"user",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\":\"wernerkoll01@gmail.com\",\r\n    \"password\": \"wk_123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/user/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"user",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmY0NzA5ZTY4MmZkNDZjMTQ2MzgzNSIsImVtYWlsIjoid2VybmVya29sbDA1QGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2NDcxNjc1NywiZXhwIjoxNzY0ODAzMTU3fQ.Kfma4g3XICudfy3573VJ8-XMKJz1byuqNmVGhR9VN4k",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/user/logout",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"user",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "profile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmU1NDcxYzVjMjgxZTNlY2IxNzAyYyIsImVtYWlsIjoid2VybmVya29sbDAxQGdtYWlsLmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzY0NzA1NjMyLCJleHAiOjE3NjQ3OTIwMzJ9.VcLGR58FSc_Eqp4tXj565q8hW_IpKDuLBUwi9IkH8aw",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"password\":\"wk_123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/user/profile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"user",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Product",
+			"item": [
+				{
+					"name": "get_all",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/product",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"product"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmY0NzA5ZTY4MmZkNDZjMTQ2MzgzNSIsImVtYWlsIjoid2VybmVya29sbDA1QGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2NDcwODIxMiwiZXhwIjoxNzY0Nzk0NjEyfQ.Nk03xtDj-WcX-yga6UkPxlVMjPwj9lpPs_akpXVCXHc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\": \"Teclado\",\r\n    \"description\": \"Unos Teclados bien cools\",\r\n    \"price\": 50,\r\n    \"category\": \"Gaming\",\r\n    \"stock\": 50\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/product",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"product"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmY0NzA5ZTY4MmZkNDZjMTQ2MzgzNSIsImVtYWlsIjoid2VybmVya29sbDA1QGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2NDcwODIxMiwiZXhwIjoxNzY0Nzk0NjEyfQ.Nk03xtDj-WcX-yga6UkPxlVMjPwj9lpPs_akpXVCXHc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"price\": 500\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/product/692f52b1e0e35dc3f92f5216",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"product",
+								"692f52b1e0e35dc3f92f5216"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmY0NzA5ZTY4MmZkNDZjMTQ2MzgzNSIsImVtYWlsIjoid2VybmVya29sbDA1QGdtYWlsLmNvbSIsInJvbGUiOiJhZG1pbiIsImlhdCI6MTc2NDcwODIxMiwiZXhwIjoxNzY0Nzk0NjEyfQ.Nk03xtDj-WcX-yga6UkPxlVMjPwj9lpPs_akpXVCXHc",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/product/692f6ee3786a5f5defd3fadf",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"product",
+								"692f6ee3786a5f5defd3fadf"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Cart",
+			"item": [
+				{
+					"name": "get_all",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmY5NDg2ODczODE2YjU2NjA2MzI0MSIsImVtYWlsIjoid2VybmVya29sbDAyQGdtYWlsLmNvbSIsInJvbGUiOiJzdXBwb3J0IiwiaWF0IjoxNzY0NzI1OTIzLCJleHAiOjE3NjQ4MTIzMjN9.82KCmTbof73DyxfdZYXNzyQ8S5PvCewszKVdd9fXYqk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/cart/692e5471c5c281e3ecb1702c",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"cart",
+								"692e5471c5c281e3ecb1702c"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "get_myCart",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmY5NDg2ODczODE2YjU2NjA2MzI0MSIsImVtYWlsIjoid2VybmVya29sbDAyQGdtYWlsLmNvbSIsInJvbGUiOiJzdXBwb3J0IiwiaWF0IjoxNzY0NzI1OTIzLCJleHAiOjE3NjQ4MTIzMjN9.82KCmTbof73DyxfdZYXNzyQ8S5PvCewszKVdd9fXYqk",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/cart/user",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"cart",
+								"user"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "add_product",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmU1NDcxYzVjMjgxZTNlY2IxNzAyYyIsImVtYWlsIjoid2VybmVya29sbDAxQGdtYWlsLmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzY0NzI2NjU2LCJleHAiOjE3NjQ4MTMwNTZ9.LNqM1VaFgalL15XpzPVlYQZZcpNamOHJKOeaJLD2qaY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/cart/product/692f6ee605c3ceb39599c535",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"cart",
+								"product",
+								"692f6ee605c3ceb39599c535"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "update_product",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmU1NDcxYzVjMjgxZTNlY2IxNzAyYyIsImVtYWlsIjoid2VybmVya29sbDAxQGdtYWlsLmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzY0NzI2NjU2LCJleHAiOjE3NjQ4MTMwNTZ9.LNqM1VaFgalL15XpzPVlYQZZcpNamOHJKOeaJLD2qaY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"quantity\": 5\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/cart/product/692f6ee605c3ceb39599c535",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"cart",
+								"product",
+								"692f6ee605c3ceb39599c535"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "remove_product",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY5MmU1NDcxYzVjMjgxZTNlY2IxNzAyYyIsImVtYWlsIjoid2VybmVya29sbDAxQGdtYWlsLmNvbSIsInJvbGUiOiJ1c2VyIiwiaWF0IjoxNzY0NzI2NjU2LCJleHAiOjE3NjQ4MTMwNTZ9.LNqM1VaFgalL15XpzPVlYQZZcpNamOHJKOeaJLD2qaY",
+									"type": "string"
+								}
+							]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/cart/product/692f6ee605c3ceb39599c535",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"cart",
+								"product",
+								"692f6ee605c3ceb39599c535"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
